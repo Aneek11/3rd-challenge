@@ -81,6 +81,15 @@ margin: 0 0 8px;
   font-weight: 800;
   line-height: 1;
   color: var(--text);
+
+  transition: ease-in-out 2s;
+transition: color .2s ease;
+
+}
+
+
+.time-box div:hover{
+     color: var(--accent2);
 }
 
 .time-box span {
@@ -92,6 +101,9 @@ margin: 0 0 8px;
   color: var(--muted);
   font-weight: 600;
 }
+
+
+
 
 
 
@@ -131,6 +143,40 @@ margin: 0 0 8px;
 
 
 
+@keyframes slideInUp {
+  /* 0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+} */
+
+from {
+    opacity: 0;
+    transform: translateY(50px); 
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0); 
+  }
+}
+
+
+
+
+
+
+.animate {
+  animation: slideInUp 0.4s ease;
+}
+
+
 
 @media (max-width: 900px){
   .Countdown { grid-template-columns: repeat(5, minmax(90px,1fr)); }
@@ -145,6 +191,3 @@ margin: 0 0 8px;
   .Countdown { grid-template-columns: repeat(2, minmax(135px,1fr)); gap: 12px; }
   #month{ order:1 } #day{ order:2 } #hour{ order:3 } #minute{ order:4 } #second{ order:5 }
 }
-
-
-

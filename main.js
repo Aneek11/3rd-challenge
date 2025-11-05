@@ -31,10 +31,24 @@ function updateCountdown() {
      const s = Math.floor((gap % minute) / second);
 
 
-     monthEl.innerText = mo;
-     dayEl.innerText = d;
-     hourEl.innerText = h;
-     minuteEl.innerText = m;
-     secondEl.innerText = s;
-     setTimeout(updateCountdown, 1000)
+
+ function animation(el, newValue) {
+    if (el.textContent !== newValue.toString()) {
+      el.textContent = newValue;
+      el.classList.remove("animate");
+      void el.offsetWidth; 
+      el.classList.add("animate");
+    }
+  }
+
+  animation(monthEl, mo);
+  animation(dayEl, d);
+  animation(hourEl, h);
+  animation(minuteEl, m);
+  animation(secondEl, s);
+
+  setTimeout(updateCountdown, 1000);
 }
+
+
+
